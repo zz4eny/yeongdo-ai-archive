@@ -1,0 +1,202 @@
+
+{
+    "information": {
+        "name": "정보",
+        "teacher": "김인하",
+        "title": "햄스터봇 센서로 길을 찾는 로봇 – 퀴즈 갈림길 경주",
+        "grade": "1학년",
+        "description": "햄스터봇의 센서 값을 관찰하고 엔트리 코딩과 모둠별 퀴즈 경주를 통해 로봇이 스스로 길을 찾는 원리를 탐구하는 수업입니다.",
+        "tools": [
+            "햄스터봇",
+            "엔트리",
+            "패들렛",
+            "피지컬 컴퓨팅"
+        ],
+        "documents": [
+            {
+                "title": "햄스터봇 공개수업 지도안",
+                "type": "HWP",
+                "url": "assets/documents/subjects/information.hwp"
+            }
+        ],
+        "links": [
+            {
+                "title": "햄스터봇 센서 학습",
+                "url": "https://hamster-sensor-lesson.web.app"
+            },
+            {
+                "title": "퀴즈 갈림길 경주",
+                "url": "https://quiz-galrimgil.web.app"
+            },
+            {
+                "title": "경주 전광판",
+                "url": "https://quiz-galrimgil.web.app/board"
+            },
+            {
+                "title": "경주 판 인쇄 자료",
+                "url": "https://quiz-galrimgil.web.app/print"
+            }
+        ],
+        "cases": [],
+        "photos": [
+    {
+        "title": "정보과 공개수업 활동 1",
+        "url": "assets/images/subjects/information/open-class/KakaoTalk_20261204_083841364_04.jpg"
+    },
+    {
+        "title": "정보과 공개수업 활동 2",
+        "url": "assets/images/subjects/information/open-class/KakaoTalk_20261204_083841364_19.jpg"
+    },
+    {
+        "title": "정보과 공개수업 활동 3",
+        "url": "assets/images/subjects/information/open-class/KakaoTalk_20261204_083841364_14.jpg"
+    },
+    {
+        "title": "정보과 공개수업 활동 4",
+        "url": "assets/images/subjects/information/open-class/KakaoTalk_20261204_083841364_13.jpg"
+    },
+    {
+        "title": "정보과 공개수업 활동 5",
+        "url": "assets/images/subjects/information/open-class/KakaoTalk_20261208_164041108_23.jpg"
+    },
+    {
+        "title": "정보과 공개수업 활동 6",
+        "url": "assets/images/subjects/information/open-class/KakaoTalk_20261208_164041108_21.jpg"
+    },
+    {
+        "title": "햄스터봇 활용 활동 1",
+        "url": "assets/images/subjects/information/hamster/KakaoTalk_20261106_091354756_01.jpg"
+    },
+    {
+        "title": "햄스터봇 활용 활동 2",
+        "url": "assets/images/subjects/information/hamster/KakaoTalk_20261106_091354756_04.jpg"
+    },
+    {
+        "title": "햄스터봇 활용 활동 3",
+        "url": "assets/images/subjects/information/hamster/KakaoTalk_20261106_091354756_08.jpg"
+    },
+    {
+        "title": "햄스터봇 활용 활동 4",
+        "url": "assets/images/subjects/information/hamster/KakaoTalk_20261106_091354756_12.jpg"
+    },
+    {
+        "title": "햄스터봇 활용 활동 5",
+        "url": "assets/images/subjects/information/hamster/KakaoTalk_20261106_091354756_15.jpg"
+    },
+    {
+        "title": "마퀸 로봇 활용 활동 1",
+        "url": "assets/images/subjects/information/maqueen/KakaoTalk_20260728_083227041_06.jpg"
+    },
+    {
+        "title": "마퀸 로봇 활용 활동 2",
+        "url": "assets/images/subjects/information/maqueen/KakaoTalk_20260728_083227041_07.jpg"
+    },
+    {
+        "title": "마퀸 로봇 활용 활동 3",
+        "url": "assets/images/subjects/information/maqueen/KakaoTalk_20260728_083227041_08.jpg"
+    },
+    {
+        "title": "마퀸 로봇 활용 활동 4",
+        "url": "assets/images/subjects/information/maqueen/KakaoTalk_20261107_164431575.jpg"
+    },
+    {
+        "title": "마퀸 로봇 활용 활동 5",
+        "url": "assets/images/subjects/information/maqueen/KakaoTalk_20261107_164431575_02.jpg"
+    }
+]
+    },
+    "science": {
+        "name": "과학",
+        "teacher": "홍석민",
+        "title": "광원으로부터의 거리에 따른 빛의 밝기 관계 추론하기",
+        "grade": "2학년",
+        "description": "거리에 따른 빛의 밝기를 직접 측정하고 AI와 디지털 탐구 도구를 활용하여 측정값과 이론값을 비교하고 분석하는 수업입니다.",
+        "tools": [
+            "조도 측정앱",
+            "바이브 코딩",
+            "생성형 AI",
+            "iPad"
+        ],
+        "documents": [
+            {
+                "title": "2026학년도 AI 중점학교 과학과 AI 교육 사례",
+                "type": "HWP",
+                "url": "assets/documents/subjects/science.hwp"
+            }
+        ],
+        "links": [
+            {
+                "title": "빛의 밝기와 거리의 수상한 관계",
+                "url": "https://zz4eny.github.io/science-light-lab/"
+            }
+        ],
+        "cases": [],
+        "photos": []
+    },
+    "social": {
+        "name": "사회",
+        "teacher": "김서현",
+        "title": "AI·에듀테크 활용 사회과 수업 사례",
+        "grade": "1·2학년",
+        "description": "생성형 AI와 다양한 디지털 학습 도구를 활용하여 학생들의 문제 해결력, 창의적 표현 능력 및 디지털 소양을 기르는 수업입니다.",
+        "tools": [
+            "Gemini",
+            "Canva AI",
+            "Tooning",
+            "ChatGPT Sites",
+            "Schoolwork"
+        ],
+        "documents": [
+            {
+                "title": "2026학년도 AI 중점학교 사회과 AI 교육 사례",
+                "type": "HWP",
+                "url": "assets/documents/subjects/social.hwp"
+            }
+        ],
+        "links": [],
+        "cases": [
+            {
+                "title": "생성형 AI를 활용한 추리 활동",
+                "description": "1학년 · 생성형 AI를 활용한 질문 설계 및 문제 해결"
+            },
+            {
+                "title": "사회 문제를 바탕으로 사진 시 만들기",
+                "description": "2학년 · 사회 문제 탐구 및 Canva AI 이미지 생성"
+            },
+            {
+                "title": "자아정체성을 반영한 나만의 캐릭터 만들기",
+                "description": "1학년 · 생성형 AI를 활용한 자아정체성 표현"
+            },
+            {
+                "title": "차별을 반대하는 내용을 담은 웹툰 그리기",
+                "description": "1학년 · 투닝을 활용한 네 컷 만화 제작"
+            },
+            {
+                "title": "생애주기별 자산 관리표 작성하기",
+                "description": "2학년 · 바이브 코딩 기반 맞춤형 학습 웹페이지 활용"
+            }
+        ],
+        "photos": [
+    {
+        "title": "사회과 AI 활용 수업 활동 1",
+        "url": "assets/images/subjects/social/KakaoTalk_20261208_164041108_08.jpg"
+    },
+    {
+        "title": "사회과 AI 활용 수업 활동 2",
+        "url": "assets/images/subjects/social/KakaoTalk_20261208_164041108_15.jpg"
+    },
+    {
+        "title": "사회과 AI 활용 수업 활동 3",
+        "url": "assets/images/subjects/social/KakaoTalk_20261208_164041108_14.jpg"
+    },
+    {
+        "title": "사회과 AI 활용 수업 활동 4",
+        "url": "assets/images/subjects/social/KakaoTalk_20261208_164041108_13.jpg"
+    },
+    {
+        "title": "사회과 AI 활용 수업 활동 5",
+        "url": "assets/images/subjects/social/KakaoTalk_20261208_164041108_10.jpg"
+    }
+]
+    }
+}

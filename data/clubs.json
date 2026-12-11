@@ -1,0 +1,77 @@
+{
+    "creative": {
+        "name": "창체동아리 – 스파이크 프라임",
+        "description": "레고 스파이크 프라임을 활용하여 로봇 제작과 코딩을 경험하고 창의적 문제 해결 능력을 기르는 동아리입니다.",
+        "documents": [],
+        "links": [],
+        "photos": [
+    {
+        "title": "스파이크 프라임 수업 모습",
+        "url": "assets/images/clubs/spike-prime/수업 모습.jpg"
+    },
+    {
+        "title": "스파이크 프라임 수업 환경",
+        "url": "assets/images/clubs/spike-prime/수업배경.jpg"
+    },
+    {
+        "title": "스파이크 프라임 학생 활동 자료",
+        "url": "assets/images/clubs/spike-prime/학생.png"
+    },
+    {
+        "title": "스파이크 프라임 활동 1",
+        "url": "assets/images/clubs/spike-prime/KakaoTalk_20261106_091354756.jpg"
+    },
+    {
+        "title": "스파이크 프라임 활동 2",
+        "url": "assets/images/clubs/spike-prime/KakaoTalk_20261106_091354756_10.jpg"
+    },
+    {
+        "title": "스파이크 프라임 활동 3",
+        "url": "assets/images/clubs/spike-prime/KakaoTalk_20261106_091354756_14.jpg"
+    },
+    {
+        "title": "스파이크 프라임 활동 4",
+        "url": "assets/images/clubs/spike-prime/KakaoTalk_20261106_091354756_16.jpg"
+    }
+]
+    },
+    "autonomous": {
+        "name": "자율동아리 – 사물인터넷반",
+        "description": "MODI 모듈과 블록 코딩을 활용하여 사물인터넷과 피지컬 컴퓨팅의 원리를 탐구하고 실습하는 동아리입니다.",
+        "documents": [
+            {
+                "title": "자율동아리 활동 일지 (사물인터넷반)",
+                "type": "HWP",
+                "url": "assets/documents/clubs/autonomous/자율 동아리 활동 일지(사물인터넷).hwp"
+            },
+            {
+                "title": "MODI 학습지 모음 (기본)",
+                "type": "ZIP",
+                "url": "assets/documents/clubs/autonomous/MODI 학습지 모음(기본).zip"
+            }
+        ],
+        "links": [],
+        "photos": [
+            {
+                "title": "MODI 활용 실습 활동 1",
+                "url": "assets/images/clubs/autonomous/KakaoTalk_20261208_164041108_06.jpg"
+            },
+            {
+                "title": "MODI 활용 실습 활동 2",
+                "url": "assets/images/clubs/autonomous/KakaoTalk_20261208_164041108_04.jpg"
+            },
+            {
+                "title": "MODI 활용 실습 활동 3",
+                "url": "assets/images/clubs/autonomous/KakaoTalk_20261208_164041108_02.jpg"
+            },
+            {
+                "title": "MODI 활용 실습 활동 4",
+                "url": "assets/images/clubs/autonomous/KakaoTalk_20261208_164041108_01.jpg"
+            },
+            {
+                "title": "MODI 활용 실습 활동 5",
+                "url": "assets/images/clubs/autonomous/KakaoTalk_20261208_164041108.jpg"
+            }
+        ]
+    }
+}

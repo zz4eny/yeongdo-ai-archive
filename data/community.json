@@ -1,0 +1,47 @@
+
+{
+    "parents": {
+        "name": "학부모 설명회 및 연수",
+        "description": "학부모 대상 AI 교육 안내 및 연수 활동을 공유합니다.",
+        "activities": [
+            {
+                "title": "학부모 설명회",
+                "description": "",
+                "date": "",
+                "photos": [],
+                "documents": [],
+                "links": []
+            },
+            {
+                "title": "학부모 연수",
+                "description": "",
+                "date": "",
+                "photos": [],
+                "documents": [],
+                "links": []
+            }
+        ]
+    },
+    "teachers": {
+        "name": "교원학습공동체 및 워크숍",
+        "description": "교원의 AI 교육 역량 강화 및 수업 사례 공유 활동을 소개합니다.",
+        "activities": [
+            {
+                "title": "교원학습공동체",
+                "description": "",
+                "date": "",
+                "photos": [],
+                "documents": [],
+                "links": []
+            },
+            {
+                "title": "교원 워크숍",
+                "description": "",
+                "date": "",
+                "photos": [],
+                "documents": [],
+                "links": []
+            }
+        ]
+    }
+}

@@ -1,0 +1,718 @@
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+
+:root {
+    --primary: #193b63;
+    --secondary: #315d90;
+    --background: #f5f7fa;
+    --white: #ffffff;
+    --text: #243447;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Pretendard, "Noto Sans KR", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    word-break: keep-all;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+/* 상단 메뉴 */
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    min-height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+}
+
+.brand strong {
+    font-size: 23px;
+    color: var(--primary);
+}
+
+.brand span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--secondary);
+}
+
+/* 메인 소개 영역 */
+
+.hero {
+    padding: 90px 0;
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #bdd5ef;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-size: 21px;
+    font-weight: 500;
+    color: #e0eaf5;
+}
+
+.hero-description {
+    margin-top: 18px;
+    color: #c8d8ea;
+    font-size: 16px;
+}
+
+/* 교육활동 카테고리 */
+
+.archive-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.category-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(25, 59, 99, 0.08);
+    border-color: var(--secondary);
+}
+
+.category-number {
+    position: absolute;
+    top: 28px;
+    right: 30px;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    background: #edf3fa;
+    border-radius: 12px;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.category-card h3 {
+    color: var(--primary);
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.category-card .category-subtitle {
+    color: var(--secondary);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card-link {
+    display: block;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--secondary);
+}
+
+/* 자료 이용 안내 */
+
+.notice {
+    margin-top: 32px;
+    padding: 24px;
+    background: #e8eef5;
+    border-radius: 10px;
+}
+
+.notice h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.notice p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 하단 영역 */
+
+.footer {
+    background: var(--primary);
+    color: #d0deed;
+    text-align: center;
+    padding: 36px 20px;
+    font-size: 13px;
+}
+
+.footer strong {
+    color: var(--white);
+    font-size: 16px;
+}
+
+.footer p {
+    margin-top: 5px;
+}
+
+/* 모바일 반응형 */
+
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 0;
+        gap: 16px;
+    }
+
+    .nav {
+        gap: 12px 18px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .category-card {
+        padding: 24px;
+    }
+
+    .archive-section {
+        padding-top: 36px;
+        padding-bottom: 36px;
+    }
+}
+
+/* ========================================
+   공통 서브 페이지
+======================================== */
+
+.page-hero {
+    background: var(--primary);
+    color: var(--white);
+    padding: 55px 0;
+}
+
+.page-hero h1 {
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.page-hero p:not(.eyebrow) {
+    color: #d0deed;
+    font-size: 15px;
+}
+
+.content-section {
+    padding-top: 28px;
+    padding-bottom: 60px;
+    min-height: 60vh;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.breadcrumb a:hover {
+    color: var(--primary);
+}
+
+/* 교과 선택 탭 */
+
+.subject-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.subject-tab {
+    flex: 1;
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.subject-tab:hover {
+    border-color: var(--secondary);
+}
+
+.subject-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* 교과 소개 */
+
+.subject-overview {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 24px;
+}
+
+.subject-meta {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.subject-overview h2 {
+    color: var(--primary);
+    font-size: 26px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.subject-description {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.tool-tags span {
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: #edf3fa;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 자료 영역 */
+
+.resource-section {
+    padding: 28px;
+    margin-bottom: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.resource-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.resource-heading > span {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.resource-heading h3 {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.resource-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.resource-item:last-child {
+    border-bottom: none;
+}
+
+.resource-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: #edf3fa;
+    border-radius: 8px;
+    font-size: 22px;
+}
+
+.resource-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.resource-info strong {
+    display: block;
+    font-size: 15px;
+}
+
+.resource-info span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.resource-button {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.resource-button:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.pending-label {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* 세부 수업 사례 */
+
+.sub-heading {
+    color: var(--primary);
+    margin: 24px 0 12px;
+}
+
+.case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.case-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+    border-radius: 8px;
+    background: var(--background);
+}
+
+.case-number {
+    color: var(--secondary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.case-item h4 {
+    font-size: 16px;
+    color: var(--primary);
+}
+
+.case-item p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* 사진 갤러리 */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.photo-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.photo-card figcaption {
+    padding: 12px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.empty-state {
+    padding: 40px 20px;
+    background: var(--background);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* 서브 페이지 모바일 대응 */
+
+@media (max-width: 768px) {
+
+    .page-hero {
+        padding: 36px 0;
+    }
+
+    .subject-tabs {
+        gap: 8px;
+    }
+
+    .subject-tab {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .subject-overview,
+    .resource-section {
+        padding: 20px;
+    }
+
+    .subject-overview h2 {
+        font-size: 21px;
+    }
+
+    .resource-heading h3 {
+        font-size: 17px;
+    }
+
+    .resource-item {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .resource-info strong {
+        font-size: 13px;
+    }
+
+    .resource-button {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* ========================================
+   교육공동체 활동 페이지
+======================================== */
+
+.activity-date {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* ========================================
+   기타 교육활동 페이지
+======================================== */
+
+.photo-card figcaption strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.photo-description {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.nav a.active {
+    color: var(--primary);
+    font-weight: 700;
+}
+/* 정보 교과 활동별 사진 탭 */
+
+.activity-photo-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.activity-photo-tab {
+    flex: 1;
+    min-width: 90px;
+    padding: 14px 12px;
+    border: 1px solid #dce4ee;
+    border-radius: 10px;
+    background: #f5f7fa;
+    color: #193b63;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.activity-photo-tab span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.activity-photo-tab:hover {
+    background: #e7eef7;
+}
+
+.activity-photo-tab.active {
+    background: #193b63;
+    border-color: #193b63;
+    color: #ffffff;
+}
+
+.activity-photo-tab.active span {
+    color: #dce7f5;
+}
+
+#information-photo-panel {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .activity-photo-tabs {
+        gap: 8px;
+    }
+
+    .activity-photo-tab {
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "sections": [
+        {
+            "id": "works",
+            "title": "학생 작품 및 산출물",
+            "description": "AI 교육활동을 통해 제작한 학생들의 작품과 산출물을 공유합니다.",
+            "photos": [],
+            "links": []
+        },
+        {
+            "id": "after-school",
+            "title": "방과후 – 파이썬으로 데이터 분석하기",
+            "description": "파이썬을 활용하여 데이터 분석을 학습하는 방과후 교육활동입니다.",
+            "photos": [
+                {
+                    "title": "파이썬 데이터 분석 수업 1",
+                    "url": "assets/images/gallery/after-school/KakaoTalk_20261211_012608719.jpg"
+                },
+                {
+                    "title": "파이썬 데이터 분석 수업 2",
+                    "url": "assets/images/gallery/after-school/KakaoTalk_20261211_012620446_01.jpg"
+                }
+            ],
+            "links": []
+        },
+        {
+            "id": "lg-discovery",
+            "title": "LG 디스커버리랩",
+            "description": "LG 디스커버리랩과 연계한 인공지능 교육 및 체험활동을 소개합니다.",
+            "photos": [
+                {
+                    "title": "LG 디스커버리랩 체험활동 1",
+                    "url": "assets/images/gallery/lg-discovery/01.jpg"
+                },
+                {
+                    "title": "LG 디스커버리랩 체험활동 2",
+                    "url": "assets/images/gallery/lg-discovery/06.jpg"
+                },
+                {
+                    "title": "LG 디스커버리랩 체험활동 3",
+                    "url": "assets/images/gallery/lg-discovery/07.jpg"
+                },
+                {
+                    "title": "LG 디스커버리랩 체험활동 4",
+                    "url": "assets/images/gallery/lg-discovery/08.jpg"
+                },
+                {
+                    "title": "LG 디스커버리랩 체험활동 5",
+                    "url": "assets/images/gallery/lg-discovery/16.jpg"
+                }
+            ],
+            "links": [
+                {
+                    "title": "LG 디스커버리랩 공식 홈페이지",
+                    "url": "https://www.lgdlab.or.kr/"
+                }
+            ]
+        },
+        {
+            "id": "activities",
+            "title": "기타 교육활동 사진",
+            "description": "다양한 AI 교육활동과 체험 프로그램의 운영 기록을 공유합니다.",
+            "photos": [],
+            "links": []
+        }
+    ]
+}
