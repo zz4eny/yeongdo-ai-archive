@@ -1,14 +1,20 @@
+// ========================================
+// 교과 수업 자료 페이지
+// ========================================
 
 document.addEventListener("DOMContentLoaded", async () => {
 
     const subjectContent = document.getElementById("subject-content");
-    const subjectTabs = document.querySelectorAll(".subject-tab");
+    const subjectTabs = document.querySelectorAll("[data-subject]");
 
     if (!subjectContent) return;
 
     let subjects;
 
+    let selectedTopic = "open-class";
+
     try {
+
         const response = await fetch("data/subjects.json");
 
         if (!response.ok) {
@@ -18,15 +24,57 @@ document.addEventListener("DOMContentLoaded", async () => {
         subjects = await response.json();
 
     } catch (error) {
+
         subjectContent.innerHTML = `
             <div class="empty-state">
                 자료를 불러오지 못했습니다.
                 잠시 후 다시 시도해 주세요.
             </div>
         `;
+
         console.error(error);
         return;
     }
+
+    // ========================================
+    // 사진 출력
+    // ========================================
+
+    function renderPhotos(photoList) {
+
+        return photoList.length
+            ? `<div class="photo-grid">
+
+                ${photoList.map(photo => `
+                    <figure class="photo-card">
+
+                        <a href="${photo.url}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            <img src="${photo.url}"
+                                 alt="${photo.title}"
+                                 loading="lazy">
+
+                        </a>
+
+                        <figcaption>
+                            ${photo.title}
+                        </figcaption>
+
+                    </figure>
+                `).join("")}
+
+               </div>`
+
+            : `<div class="empty-state">
+                   학생 산출물 및 수업 사진을 준비하고 있습니다.
+               </div>`;
+    }
+
+    // ========================================
+    // 교과별 자료 출력
+    // ========================================
 
     function renderSubject(key) {
 
@@ -34,184 +82,224 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!subject) return;
 
-        const documents = subject.documents.map(doc => `
+        const isInformation = key === "information";
+
+        // 정보 교과는 선택한 교육 주제의 자료 사용
+        // 과학과 사회는 기존 자료 구조 그대로 사용
+
+        const content = isInformation
+            ? subject.topics[selectedTopic]
+            : subject;
+
+        if (!content) return;
+
+        // ========================================
+        // 정보 교과 세부 카테고리
+        // ========================================
+
+        const topicTabs = isInformation
+            ? `
+                <div class="activity-photo-tabs">
+
+                    ${Object.entries(subject.topics).map(([id, topic]) => `
+
+                        <button
+                            type="button"
+                            class="activity-photo-tab ${selectedTopic === id ? "active" : ""}"
+                            data-topic="${id}"
+                            aria-pressed="${selectedTopic === id}">
+
+                            ${topic.name}
+
+                        </button>
+
+                    `).join("")}
+
+                </div>
+            `
+            : "";
+
+        // ========================================
+        // 문서 자료
+        // ========================================
+
+        const documents = (content.documents || []).map(doc => `
+
             <div class="resource-item">
+
                 <div class="resource-icon">📄</div>
+
                 <div class="resource-info">
                     <strong>${doc.title}</strong>
                     <span>${doc.type} 문서</span>
                 </div>
+
                 ${doc.url
-                    ? `<a class="resource-button" href="${doc.url}" download>다운로드</a>`
-                    : `<span class="pending-label">등록 예정</span>`
+                    ? `<a class="resource-button"
+                          href="${doc.url}"
+                          download>
+                          다운로드
+                       </a>`
+                    : `<span class="pending-label">
+                           등록 예정
+                       </span>`
                 }
+
             </div>
+
         `).join("");
 
-        const links = subject.links.map(link => `
+        // ========================================
+        // 외부 학습자료 링크
+        // ========================================
+
+        const links = (content.links || []).map(link => `
+
             <div class="resource-item">
+
                 <div class="resource-icon">🔗</div>
+
                 <div class="resource-info">
                     <strong>${link.title}</strong>
                     <span>온라인 수업 자료</span>
                 </div>
+
                 <a class="resource-button"
                    href="${link.url}"
                    target="_blank"
                    rel="noopener noreferrer">
+
                     바로가기 ↗
+
                 </a>
+
             </div>
+
         `).join("");
 
-        const cases = subject.cases.map((item, index) => `
+        // ========================================
+        // 세부 수업 사례
+        // ========================================
+
+        const cases = (content.cases || []).map((item, index) => `
+
             <div class="case-item">
+
                 <span class="case-number">
                     ${String(index + 1).padStart(2, "0")}
                 </span>
+
                 <div>
                     <h4>${item.title}</h4>
                     <p>${item.description}</p>
                 </div>
+
             </div>
+
         `).join("");
 
-                // 사진 출력 함수
-        function renderPhotos(photoList) {
-            return photoList.length
-                ? `<div class="photo-grid">
-                    ${photoList.map(photo => `
-                        <figure class="photo-card">
-                            <a href="${photo.url}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                <img src="${photo.url}"
-                                     alt="${photo.title}"
-                                     loading="lazy">
-                            </a>
-                            <figcaption>${photo.title}</figcaption>
-                        </figure>
-                    `).join("")}
-                   </div>`
-                : `<div class="empty-state">
-                       학생 산출물 및 수업 사진을 준비하고 있습니다.
-                   </div>`;
-        }
+        // ========================================
+        // 수업 사진
+        // ========================================
 
-        // 정보 교과 활동별 사진 분류
-        const photoGroups = [
-            {
-                id: "open-class",
-                name: "공개수업",
-                photos: subject.photos.filter(photo =>
-                    photo.url.includes("/open-class/")
-                )
-            },
-            {
-                id: "hamster",
-                name: "햄스터봇",
-                photos: subject.photos.filter(photo =>
-                    photo.url.includes("/hamster/")
-                )
-            },
-            {
-                id: "maqueen",
-                name: "마퀸",
-                photos: subject.photos.filter(photo =>
-                    photo.url.includes("/maqueen/")
-                )
-            }
-        ];
+        const photos = renderPhotos(content.photos || []);
 
-        // 정보 교과에만 하위 탭 적용
-        const photos = key === "information"
-            ? `
-                <div class="activity-photo-tabs">
-                    ${photoGroups.map((group, index) => `
-                        <button
-                            type="button"
-                            class="activity-photo-tab ${index === 0 ? "active" : ""}"
-                            data-photo-group="${group.id}">
-                            ${group.name}
-                            <span>${group.photos.length}장</span>
-                        </button>
-                    `).join("")}
-                </div>
-
-                <div id="information-photo-panel">
-                    ${renderPhotos(photoGroups[0].photos)}
-                </div>
-            `
-            : renderPhotos(subject.photos);
+        // ========================================
+        // 페이지 화면 출력
+        // ========================================
 
         subjectContent.innerHTML = `
+
+            ${topicTabs}
+
             <article class="subject-overview">
+
                 <p class="subject-meta">
-                    ${subject.name}과 · ${subject.teacher} 선생님 · ${subject.grade}
+                    ${subject.name}과 · ${subject.teacher} 선생님
+                    ${content.grade ? ` · ${content.grade}` : ""}
                 </p>
 
-                <h2>${subject.title}</h2>
-                <p class="subject-description">${subject.description}</p>
+                <h2>${content.title}</h2>
 
-                <div class="tool-tags">
-                    ${subject.tools.map(tool => `
-                        <span>${tool}</span>
-                    `).join("")}
-                </div>
+                <p class="subject-description">
+                    ${content.description}
+                </p>
+
+                ${(content.tools || []).length ? `
+
+                    <div class="tool-tags">
+
+                        ${content.tools.map(tool => `
+                            <span>${tool}</span>
+                        `).join("")}
+
+                    </div>
+
+                ` : ""}
+
             </article>
 
             <section class="resource-section">
+
                 <div class="resource-heading">
                     <span>01</span>
                     <h3>수업 지도안 및 학습자료</h3>
                 </div>
 
                 ${documents}
+
                 ${links}
 
                 ${cases ? `
-                    <h4 class="sub-heading">세부 수업 사례</h4>
-                    <div class="case-list">${cases}</div>
+
+                    <h4 class="sub-heading">
+                        세부 수업 사례
+                    </h4>
+
+                    <div class="case-list">
+                        ${cases}
+                    </div>
+
                 ` : ""}
+
+                ${isInformation && !documents && !links && !cases
+                    ? `<div class="empty-state">
+                           수업 지도안 및 학습자료를 준비하고 있습니다.
+                       </div>`
+                    : ""
+                }
+
             </section>
 
             <section class="resource-section">
+
                 <div class="resource-heading">
                     <span>02</span>
                     <h3>학생 산출물 및 수업 사진</h3>
                 </div>
 
-                                ${photos}
+                ${photos}
+
             </section>
+
         `;
 
-        // 정보 교과 사진 하위 탭 전환
-        if (key === "information") {
+        // ========================================
+        // 정보 교과 세부 카테고리 전환
+        // ========================================
 
-            const photoTabs =
-                subjectContent.querySelectorAll(".activity-photo-tab");
+        if (isInformation) {
 
-            const photoPanel =
-                document.getElementById("information-photo-panel");
+            const informationTabs =
+                subjectContent.querySelectorAll("[data-topic]");
 
-            photoTabs.forEach(tab => {
+            informationTabs.forEach(tab => {
 
                 tab.addEventListener("click", () => {
 
-                    photoTabs.forEach(item => {
-                        item.classList.remove("active");
-                    });
+                    selectedTopic = tab.dataset.topic;
 
-                    tab.classList.add("active");
-
-                    const selectedGroup = photoGroups.find(group =>
-                        group.id === tab.dataset.photoGroup
-                    );
-
-                    if (selectedGroup && photoPanel) {
-                        photoPanel.innerHTML =
-                            renderPhotos(selectedGroup.photos);
-                    }
+                    renderSubject("information");
 
                 });
 
@@ -221,7 +309,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     }
 
+    // ========================================
+    // 정보 / 과학 / 사회 탭 전환
+    // ========================================
+
     subjectTabs.forEach(tab => {
+
         tab.addEventListener("click", () => {
 
             subjectTabs.forEach(item => {
@@ -231,13 +324,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             tab.classList.add("active");
 
             renderSubject(tab.dataset.subject);
+
         });
+
     });
+
+    // 기본 화면: 정보 - 공개 수업 자료
 
     renderSubject("information");
 
 });
-
 // ========================================
 // 동아리 활동 페이지
 // ========================================
@@ -423,10 +519,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     });
 
-    renderClub("creative");
+    renderClub("autonomous");
 
 });
-
 // ========================================
 // 교육공동체 활동 페이지
 // ========================================
@@ -444,7 +539,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     let community;
 
     try {
-
         const response = await fetch("data/community.json");
 
         if (!response.ok) {
@@ -458,7 +552,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         communityContent.innerHTML = `
             <div class="empty-state">
                 자료를 불러오지 못했습니다.
-                잠시 후 다시 시도해 주세요.
             </div>
         `;
 
@@ -472,160 +565,124 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!group) return;
 
-        const activities = group.activities.map((activity, index) => {
+        // 문서 자료
 
-            // 활동 사진
+        const documents = (group.documents || []).map(doc => `
+            <div class="resource-item">
 
-            const photos = activity.photos.length
+                <div class="resource-icon">📄</div>
 
-                ? `<div class="photo-grid">
-
-                    ${activity.photos.map(photo => `
-                        <figure class="photo-card">
-
-                            <a href="${photo.url}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-
-                                <img src="${photo.url}"
-                                     alt="${photo.title}"
-                                     loading="lazy">
-
-                            </a>
-
-                            <figcaption>
-                                ${photo.title}
-                            </figcaption>
-
-                        </figure>
-                    `).join("")}
-
-                   </div>`
-
-                : `<div class="empty-state">
-                       활동 사진을 준비하고 있습니다.
-                   </div>`;
-
-            // 관련 문서
-
-            const documents = activity.documents.map(doc => `
-                <div class="resource-item">
-
-                    <div class="resource-icon">📄</div>
-
-                    <div class="resource-info">
-                        <strong>${doc.title}</strong>
-                        <span>${doc.type} 문서</span>
-                    </div>
-
-                    ${doc.url
-                        ? `<a class="resource-button"
-                              href="${doc.url}"
-                              download>
-                              다운로드
-                           </a>`
-                        : `<span class="pending-label">
-                               등록 예정
-                           </span>`
-                    }
-
+                <div class="resource-info">
+                    <strong>${doc.title}</strong>
+                    <span>${doc.type} 문서</span>
                 </div>
-            `).join("");
 
-            // 외부 자료 링크
+                ${doc.url
+                    ? `<a class="resource-button"
+                          href="${doc.url}"
+                          download>
+                          다운로드
+                       </a>`
+                    : `<span class="pending-label">
+                           등록 예정
+                       </span>`
+                }
 
-            const links = activity.links.map(link => `
-                <div class="resource-item">
+            </div>
+        `).join("");
 
-                    <div class="resource-icon">🔗</div>
+        // 외부 자료 링크
 
-                    <div class="resource-info">
-                        <strong>${link.title}</strong>
-                        <span>온라인 교육자료</span>
-                    </div>
+        const links = (group.links || []).map(link => `
+            <div class="resource-item">
 
-                    <a class="resource-button"
-                       href="${link.url}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        바로가기 ↗
-                    </a>
+                <div class="resource-icon">🔗</div>
 
+                <div class="resource-info">
+                    <strong>${link.title}</strong>
+                    <span>온라인 교육자료</span>
                 </div>
-            `).join("");
 
-            // 활동별 출력
+                <a class="resource-button"
+                   href="${link.url}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    바로가기 ↗
+                </a>
 
-            return `
-                <section class="resource-section">
+            </div>
+        `).join("");
 
-                    <div class="resource-heading">
+        // 활동 사진
 
-                        <span>
-                            ${String(index + 1).padStart(2, "0")}
-                        </span>
+        const photos = (group.photos || []).length
+            ? `<div class="photo-grid">
 
-                        <h3>${activity.title}</h3>
+                ${group.photos.map(photo => `
+                    <figure class="photo-card">
 
-                    </div>
+                        <a href="${photo.url}"
+                           target="_blank"
+                           rel="noopener noreferrer">
 
-                    ${activity.date
-                        ? `<p class="activity-date">
-                               ${activity.date}
-                           </p>`
-                        : ""
-                    }
+                            <img src="${photo.url}"
+                                 alt="${photo.title}"
+                                 loading="lazy">
 
-                    ${activity.description
-                        ? `<p class="subject-description">
-                               ${activity.description}
-                           </p>`
-                        : ""
-                    }
+                        </a>
 
-                    <h4 class="sub-heading">
-                        활동 모습
-                    </h4>
+                        <figcaption>
+                            ${photo.title}
+                        </figcaption>
 
-                    ${photos}
+                    </figure>
+                `).join("")}
 
-                    <h4 class="sub-heading">
-                        관련 교육자료
-                    </h4>
+               </div>`
 
-                    ${documents || links
-                        ? documents + links
-                        : `<div class="empty-state">
-                               관련 교육자료를 준비하고 있습니다.
-                           </div>`
-                    }
+            : `<div class="empty-state">
+                   사진을 준비하고 있습니다.
+               </div>`;
 
-                </section>
-            `;
-
-        }).join("");
+        // 페이지 출력
 
         communityContent.innerHTML = `
 
-            <article class="subject-overview">
+            <section class="resource-section">
 
-                <p class="subject-meta">
-                    2026학년도 교육공동체 활동
-                </p>
+                <div class="resource-heading">
+                    <span>01</span>
+                    <h3>${key === "parents"
+                        ? "학부모 활동 자료"
+                        : "융합 연구자료"}</h3>
+                </div>
 
-                <h2>${group.name}</h2>
+                ${documents || links
+                    ? documents + links
+                    : `<div class="empty-state">
+                           자료를 준비하고 있습니다.
+                       </div>`
+                }
 
-                <p class="subject-description">
-                    ${group.description}
-                </p>
+            </section>
 
-            </article>
+            <section class="resource-section">
 
-            ${activities}
+                <div class="resource-heading">
+                    <span>02</span>
+                    <h3>${key === "parents"
+                        ? "학부모 활동 사진"
+                        : "활동 사진"}</h3>
+                </div>
+
+                ${photos}
+
+            </section>
+
         `;
     }
 
-    // 학부모 / 교원 탭 전환
+    // 학부모 활동 / 융합 연구자료 전환
 
     communityTabs.forEach(tab => {
 
@@ -646,15 +703,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderCommunity("parents");
 
 });
-
 // ========================================
-// 기타 교육활동 페이지
+// 기타 교육활동 및 방과후 페이지
 // ========================================
 
 document.addEventListener("DOMContentLoaded", async () => {
 
     const galleryContent =
-        document.getElementById("gallery-content");
+        document.getElementById("gallery-content") ||
+        document.getElementById("after-school-content");
 
     if (!galleryContent) return;
 
@@ -662,10 +719,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        const response = await fetch("data/gallery.json");
+        const dataPath = galleryContent.id === "after-school-content"
+            ? "data/after-school.json"
+            : "data/gallery.json";
+
+        const response = await fetch(dataPath);
 
         if (!response.ok) {
-            throw new Error("기타 교육활동 자료 불러오기 실패");
+            throw new Error("교육활동 자료 불러오기 실패");
         }
 
         gallery = await response.json();
@@ -685,9 +746,35 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const sections = gallery.sections.map((section, index) => {
 
+        // 문서 자료
+
+        const documents = (section.documents || []).map(doc => `
+            <div class="resource-item">
+
+                <div class="resource-icon">📄</div>
+
+                <div class="resource-info">
+                    <strong>${doc.title}</strong>
+                    <span>${doc.type} 문서</span>
+                </div>
+
+                ${doc.url
+                    ? `<a class="resource-button"
+                          href="${doc.url}"
+                          download>
+                          다운로드
+                       </a>`
+                    : `<span class="pending-label">
+                           등록 예정
+                       </span>`
+                }
+
+            </div>
+        `).join("");
+
         // 사진 및 학생 작품
 
-        const photos = section.photos.length
+        const photos = (section.photos || []).length
 
             ? `<div class="photo-grid">
 
@@ -722,13 +809,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                </div>`
 
-            : `<div class="empty-state">
-                   관련 자료를 준비하고 있습니다.
-               </div>`;
+            : "";
 
-        // 외부 작품 및 활동 링크
+        // 외부 활동 링크
 
-        const links = section.links.map(link => `
+        const links = (section.links || []).map(link => `
             <div class="resource-item">
 
                 <div class="resource-icon">🔗</div>
@@ -748,6 +833,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             </div>
         `).join("");
 
+        // 페이지 출력
+
         return `
 
             <section class="resource-section">
@@ -762,13 +849,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 </div>
 
-                <p class="subject-description">
-                    ${section.description}
-                </p>
+                ${section.description
+                    ? `<p class="subject-description">
+                           ${section.description}
+                       </p>`
+                    : ""
+                }
+
+                ${documents}
 
                 ${photos}
 
                 ${links}
+
+                ${!documents && !photos && !links
+                    ? `<div class="empty-state">
+                           관련 자료를 준비하고 있습니다.
+                       </div>`
+                    : ""
+                }
 
             </section>
         `;

@@ -1,47 +1,50 @@
-
 {
     "parents": {
-        "name": "학부모 설명회 및 연수",
-        "description": "학부모 대상 AI 교육 안내 및 연수 활동을 공유합니다.",
-        "activities": [
+        "name": "학부모 활동",
+        "documents": [],
+        "links": [],
+        "photos": [
             {
-                "title": "학부모 설명회",
-                "description": "",
-                "date": "",
-                "photos": [],
-                "documents": [],
-                "links": []
+                "title": "학부모 활동 1",
+                "url": "assets/images/community/parents/KakaoTalk_20261106_213440679_01.jpg"
             },
             {
-                "title": "학부모 연수",
-                "description": "",
-                "date": "",
-                "photos": [],
-                "documents": [],
-                "links": []
+                "title": "학부모 활동 2",
+                "url": "assets/images/community/parents/KakaoTalk_20261106_213440679_02.jpg"
+            },
+            {
+                "title": "학부모 활동 3",
+                "url": "assets/images/community/parents/KakaoTalk_20261106_213440679_03.jpg"
             }
         ]
     },
     "teachers": {
-        "name": "교원학습공동체 및 워크숍",
-        "description": "교원의 AI 교육 역량 강화 및 수업 사례 공유 활동을 소개합니다.",
-        "activities": [
+        "name": "융합 연구자료",
+        "documents": [
             {
-                "title": "교원학습공동체",
-                "description": "",
-                "date": "",
-                "photos": [],
-                "documents": [],
-                "links": []
+                "title": "AI 융합 교과 연구자료",
+                "type": "HWPX",
+                "url": "assets/documents/community/teachers/융합 연구 자료.hwpx"
+            }
+        ],
+        "links": [
+            {
+                "title": "정보-과학 융합 수업 산출물",
+                "url": "https://report-site-theta.vercel.app/gallery"
             },
             {
-                "title": "교원 워크숍",
-                "description": "",
-                "date": "",
-                "photos": [],
-                "documents": [],
-                "links": []
+                "title": "정보-사회 아시아 인구 구조 데이터 분석",
+                "url": "https://asia-population-results.vercel.app/"
+            },
+            {
+                "title": "정보-도덕 디지털 윤리 인포그래픽",
+                "url": "https://ethics-infographic-gallery.vercel.app/"
+            },
+            {
+                "title": "서울 기온 변화 분석",
+                "url": "https://seoul-climate-2026.web.app/"
             }
-        ]
+        ],
+        "photos": []
     }
 }

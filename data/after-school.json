@@ -1,0 +1,27 @@
+{
+    "sections": [
+        {
+            "id": "after-school",
+            "title": "파이썬으로 데이터 분석하기",
+            "description": "파이썬을 활용하여 데이터를 분석하고 시각화하는 방과후 교육활동입니다.",
+            "documents": [
+                {
+                    "title": "방과후 교육활동 자료",
+                    "type": "HWPX",
+                    "url": "assets/documents/after-school/방과후.hwpx"
+                }
+            ],
+            "photos": [
+                {
+                    "title": "파이썬 데이터 분석 수업 1",
+                    "url": "assets/images/gallery/after-school/KakaoTalk_20261211_012608719.jpg"
+                },
+                {
+                    "title": "파이썬 데이터 분석 수업 2",
+                    "url": "assets/images/gallery/after-school/KakaoTalk_20261211_012620446_01.jpg"
+                }
+            ],
+            "links": []
+        }
+    ]
+}
