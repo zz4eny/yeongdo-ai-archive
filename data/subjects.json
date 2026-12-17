@@ -172,7 +172,24 @@
             }
         ],
         "cases": [],
-        "photos": []
+"photos": [
+    {
+        "title": "과학과 AI 활용 수업 활동 1",
+        "url": "assets/images/subjects/science/KakaoTalk_20261208_143021254_02.jpg"
+    },
+    {
+        "title": "과학과 AI 활용 수업 활동 2",
+        "url": "assets/images/subjects/science/KakaoTalk_20261208_143021254_03.jpg"
+    },
+    {
+        "title": "과학과 AI 활용 수업 활동 3",
+        "url": "assets/images/subjects/science/KakaoTalk_20261208_143021254_05.jpg"
+    },
+    {
+        "title": "과학과 AI 활용 수업 활동 4",
+        "url": "assets/images/subjects/science/KakaoTalk_20261208_143021254_06.jpg"
+    }
+]
     },
     "social": {
         "name": "사회",
